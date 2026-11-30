@@ -6,27 +6,41 @@ interface SEOProps {
   title: string;
   /** Description pour Google (~155 car. max) */
   description: string;
-  /** Chemin FR de la page, ex. '/assurance' (SANS préfixe /de) — sert
-   *  à construire l'URL canonique et les deux versions hreflang */
+  /** Chemin FR de la page, ex. '/assurance' (SANS préfixe /de) */
   path?: string;
+  /** JSON-LD schema.org pour cette page (objet ou tableau d'objets) */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Page privée : ajoute <meta name="robots" content="noindex,nofollow"> */
+  noindex?: boolean;
+  /** Image de partage propre à la page (URL absolue). Défaut : og-image.jpg */
+  image?: string;
 }
 
 const SITE_URL = 'https://swisssimple.ch';
-const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-export default function SEO({ title, description, path = '/' }: SEOProps) {
+export default function SEO({
+  title,
+  description,
+  path = '/',
+  jsonLd,
+  noindex = false,
+  image,
+}: SEOProps) {
   const { i18n } = useTranslation();
   const isDe = i18n.language?.startsWith('de') ?? false;
 
-  // Chemin FR normalisé : '' pour la racine (évite swisssimple.ch//)
-  const frPath = path === '/' ? '' : path;
+  // Garde-fou : accepte '/assurance' mais neutralise '/de/assurance'
+  // (le préfixe /de est ajouté ici). Évite /de/de/assurance.
+  const withoutDe = path.replace(/^\/de(?=\/|$)/, '');
+  const frPath = withoutDe === '/' || withoutDe === '' ? '' : withoutDe;
+
+  // Chaque version linguistique a SA propre URL canonique + les deux alternates.
   const frUrl = `${SITE_URL}${frPath}`;
   const deUrl = `${SITE_URL}/de${frPath}`;
-
-  // Chaque version linguistique a SA propre URL canonique (règle Google
-  // pour les sites multilingues) + les deux alternates hreflang.
   const canonical = isDe ? deUrl : frUrl;
   const locale = isDe ? 'de_CH' : 'fr_CH';
+  const ogImage = image ?? DEFAULT_OG_IMAGE;
 
   return (
     <Helmet>
@@ -34,6 +48,7 @@ export default function SEO({ title, description, path = '/' }: SEOProps) {
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
+      {noindex && <meta name="robots" content="noindex,nofollow" />}
 
       {/* Versions linguistiques : fr (racine), de (/de/...), x-default = fr */}
       <link rel="alternate" hrefLang="fr" href={frUrl} />
@@ -45,7 +60,7 @@ export default function SEO({ title, description, path = '/' }: SEOProps) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image" content={ogImage} />
       <meta property="og:image:width" content="2400" />
       <meta property="og:image:height" content="1260" />
       <meta property="og:locale" content={locale} />
@@ -54,7 +69,13 @@ export default function SEO({ title, description, path = '/' }: SEOProps) {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image" content={ogImage} />
+
+      {jsonLd && (
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLd)}
+        </script>
+      )}
     </Helmet>
   );
 }

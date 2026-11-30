@@ -71,3 +71,18 @@ img.logo-icon {
   .nav-logo { font-size: 20px; }
   .nav-links { gap: 12px; }
 }
+
+/* Les liens localisés remplacent les <button> : neutraliser le style natif */
+.nav-logo,
+.nav-link-btn {
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav-link-btn {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 // import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
+import SEO from '../components/SEO';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -77,6 +78,13 @@ export default function Dashboard() {
       available: false
     }
   ];
+
+  <SEO
+  title="Tableau de bord | SwissSimple"
+  description="Vos simulations sauvegardées."
+  path="/dashboard"
+  noindex
+/>
 
   return (
     <div className="dashboard-container">

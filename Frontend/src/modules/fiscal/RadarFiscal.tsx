@@ -1326,7 +1326,7 @@ interface RadarFiscalProps {
 }
 
 const RadarFiscal: React.FC<RadarFiscalProps> = ({ initialMode = 'simple', onNextStep, onResultChange, hideWarning }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [communes, setCommunes] = useState<Commune[]>([]);
 
@@ -1587,8 +1587,11 @@ const RadarFiscal: React.FC<RadarFiscalProps> = ({ initialMode = 'simple', onNex
 
   const formatCHF = (amount: number | null | undefined): string => {
     if (!amount) return '0';
-    return amount.toLocaleString('fr-CH');
+    return amount.toLocaleString(
+      i18n.language?.startsWith('de') ? 'de-CH' : 'fr-CH'
+    );
   };
+
 
   return (
     <div className="radar-container">

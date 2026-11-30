@@ -39,13 +39,20 @@ import './DarkMode.css';
 function ScrollToHash() {
   const { hash } = useLocation();
   useEffect(() => {
-    if (hash) {
-      // 100 ms : laisser la page se monter avant de chercher l'élément
-      const timer = setTimeout(() => {
-        document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-      return () => clearTimeout(timer);
-    }
+    if (!hash) return;
+    let cancelled = false;
+    let tries = 0;
+    const tick = () => {
+      if (cancelled) return;
+      const el = document.querySelector(hash);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (tries++ < 20) setTimeout(tick, 100); // jusqu'à 2 s (chunk lazy)
+    };
+    tick();
+    return () => { cancelled = true; };
   }, [hash]);
   return null;
 }
