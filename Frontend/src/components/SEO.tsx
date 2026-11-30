@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 
 interface SEOProps {
   /** Titre de l'onglet + partages (~65 car. max) */
@@ -27,8 +27,9 @@ export default function SEO({
   noindex = false,
   image,
 }: SEOProps) {
-  const { i18n } = useTranslation();
-  const isDe = i18n.language?.startsWith('de') ?? false;
+  
+  const { pathname } = useLocation();
+  const isDe = pathname === '/de' || pathname.startsWith('/de/');
 
   // Garde-fou : accepte '/assurance' mais neutralise '/de/assurance'
   // (le préfixe /de est ajouté ici). Évite /de/de/assurance.
