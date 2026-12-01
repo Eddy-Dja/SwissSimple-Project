@@ -17,10 +17,21 @@
     "cta2": "Erweiterte Tools entdecken 🚀",
     "atlas_btn": "📊 Atlas & Statistiken",
     "cta_copilot": "Eine steuerliche Frage an die KI stellen",
-    "trust1": "✓ Offizielle Daten ESTV 2026 & KVG-Prämien BAG 2027",
-    "trust2": "✓ 100% Anonym",
-    "trust3": "✓ Keine aufdringliche Werbung",
-    "trust4": "✓ Quellenbasierte Antworten zu den Gesetzen der 26 Kantone"
+    "positioning": "Gleiches Einkommen, zwei Kantone, eine Differenz in Franken.",
+    "trust1": "Offizielle Daten ESTV 2026 & BAG 2027",
+    "trust2": "Alle 26 Kantone und alle Gemeinden",
+    "trust3": "100 % anonym, ohne Werbung",
+    "trust4": "Quellenbasierte Antworten zu den Kantonsgesetzen"
+  },
+
+    "why": {
+    "title": "Warum SwissSimple?",
+    "item1_title": "Zwei Kantone, zwei Rechnungen",
+    "item1_desc": "Gleiches Einkommen, gleicher Status, gleiche Familie — einmal für Waadt, einmal für Freiburg gerechnet. Der genaue Betrag, den Sie pro Jahr gewinnen oder verlieren, inklusive Bundes-, Kantons- und Gemeindesteuer.",
+    "item2_title": "Ein PDF-Bericht, kein Screenshot",
+    "item2_desc": "Die Simulatoren Umzug und Rente exportieren die vollständige Aufschlüsselung — Einkommen, Abzüge, Steuern, Prämien, Renten — als datiertes PDF. Für Treuhänder, Bank oder Arbeitgeber.",
+    "item3_title": "Ein Link statt einer Tabelle",
+    "item3_desc": "Ein Link enthält Ihre Simulation. Der Empfänger öffnet sie vorausgefüllt und sieht dieselben Zahlen — ohne Konto, ohne Nachtippen."
   },
 
   "free": {
@@ -270,7 +281,8 @@
     "enfants_mineurs": "Minderjährige Kinder (0-17 Jahre)",
     "enfants_majeurs": "Kinder in Ausbildung (18-25 Jahre)",
     "enfants_hint": "Profitieren von Kinderbetreuungskosten (0-14 Jahre)",
-    "etudes_hint": "Studium oder Lehre"
+    "etudes_hint": "Studium oder Lehre",
+    "compare_bridge": "Denken Sie an einen Umzug? Vergleichen Sie diese Gemeinde mit einer anderen, inklusive Krankenkasse →"
   },
 
   "assurance": {

@@ -5,6 +5,7 @@ import AuthModal from '../../components/AuthModal';
 import './RadarFiscal.css';
 import { useLocalStorageState } from '../../hooks/useLocalStorageState';
 import SEO from '../../components/SEO';
+import LocalizedLink from '../../components/LocalizedLink';   // ← ajouter
 import TaxCopilot from './TaxCopilot';
 
 
@@ -1841,6 +1842,15 @@ const RadarFiscal: React.FC<RadarFiscalProps> = ({ initialMode = 'simple', onNex
         )
       )}
 
+      {/* PONT : la comparaison entre communes vit dans Déménagement */}
+      {mode === 'simple' && resultatDepart && (
+        <p className="radar-bridge">
+          <LocalizedLink to="/demenagement">
+            {t('radar.compare_bridge')}
+          </LocalizedLink>
+        </p>
+      )}
+      
       {/* ✨ PARTAGE : note + bouton flottant (module simple uniquement) */}
       {mode === 'simple' && resultatDepart && (
         <>

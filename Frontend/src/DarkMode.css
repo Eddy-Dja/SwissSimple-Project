@@ -319,3 +319,11 @@ body.dark-mode .comparison-diff.neutre {
   color: #CBD5E1 !important; 
   border: 1px solid rgba(148, 163, 184, 0.2) !important;
 }
+
+/* .assurance-results n'a pas de fond en mode clair.
+   On ne lui en donne pas non plus en mode sombre : sinon il
+   dessine un rectangle derrière les boutons de navigation.
+   Les cartes internes (résumé, primes) gardent leur propre fond. */
+body.dark-mode .hub-step .assurance-results {
+  background: transparent !important;
+}

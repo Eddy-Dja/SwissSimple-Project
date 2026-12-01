@@ -17,10 +17,21 @@
     "cta2": "Découvrir nos outils avancés 🚀",
     "atlas_btn": "📊 Atlas & Statistiques",
     "cta_copilot": "Poser une question fiscale à l'IA",
-    "trust1": "✓ Données officielles AFC 2026 & primes LAMal OFSP 2027",
-    "trust2": "✓ 100% Anonyme",
-    "trust3": "✓ Sans publicité intrusive",
-    "trust4": "✓ Réponses sourcées sur les lois des 26 cantons"
+    "positioning": "Le même revenu, deux cantons, une différence en francs.",
+    "trust1": "Données officielles AFC 2026 & OFSP 2027",
+    "trust2": "Les 26 cantons et toutes les communes",
+    "trust3": "100 % anonyme, sans pub",
+    "trust4": "Réponses sourcées sur les lois cantonales"
+  },
+
+    "why": {
+    "title": "Pourquoi SwissSimple ?",
+    "item1_title": "Deux cantons, deux factures",
+    "item1_desc": "Le même revenu, le même statut, la même famille — calculé une fois à Vaud, une fois à Fribourg. Le montant exact que vous gagnez ou perdez par an, impôt fédéral, cantonal et communal compris.",
+    "item2_title": "Un rapport PDF, pas une capture d'écran",
+    "item2_desc": "Les simulateurs Déménagement et Retraite exportent le détail complet — revenus, déductions, impôts, primes, rentes — en PDF daté. De quoi le montrer à votre fiduciaire, votre banque ou votre employeur.",
+    "item3_title": "Partagez un lien, pas un tableau",
+    "item3_desc": "Un lien contient votre simulation. Le destinataire l'ouvre pré-remplie et voit les mêmes chiffres, sans compte et sans ressaisie."
   },
 
   "free": {
@@ -270,7 +281,8 @@
     "enfants_mineurs": "Enfants mineurs (0-17 ans)",
     "enfants_majeurs": "Enfants en formation (18-25 ans)",
     "enfants_hint": "Bénéficient des frais de garde (0-14 ans)",
-    "etudes_hint": "Études ou apprentissage"
+    "etudes_hint": "Études ou apprentissage",
+    "compare_bridge": "Vous pensez déménager ? Comparez cette commune avec une autre, assurance comprise →"
   },
 
   "assurance": {
