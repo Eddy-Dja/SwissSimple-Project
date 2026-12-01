@@ -127,7 +127,6 @@ body.dark-mode .text-gradient,
   filter: brightness(1.1);
 }
 
-
 .btn-hero-secondary {
   background: #FFFFFF;
   color: #1A202C;
@@ -248,7 +247,7 @@ body.dark-mode .hero-trust-main,
    ============================================================ */
 .free-tools-section {
   padding: 80px 0;
-  background-color: var(--swiss-gray);
+  background-color: #DDE7F3;
 }
 
 body.dark-mode .free-tools-section,
@@ -270,9 +269,14 @@ body.dark-mode .free-tools-section .section-title,
 
 .free-tools-section .section-subtitle {
   text-align: center;
-  color: var(--text-muted);
+  color: #475569;
   font-size: 18px;
   margin-bottom: 60px;
+}
+
+body.dark-mode .free-tools-section .section-subtitle,
+[data-theme="dark"] .free-tools-section .section-subtitle {
+  color: #94A3B8;
 }
 
 .tools-grid {
@@ -484,6 +488,118 @@ body.dark-mode .premium-header h2,
 }
 
 /* ============================================================
+   BANDEAU « POURQUOI SWISSSIMPLE »
+   Contenu informatif : aucun fond de carte, aucune bordure
+   autour de chaque item, aucun survol. Il ne doit pas imiter
+   les cartes cliquables.
+   ============================================================ */
+
+.why-strip {
+  padding: 56px 20px;
+  background: #E8F1FC;
+  border-top: 3px solid var(--primary-blue);
+  border-bottom: 3px solid var(--swiss-red);
+}
+
+body.dark-mode .why-strip,
+[data-theme="dark"] .why-strip {
+  background: #111827;
+  border-top-color: var(--primary-blue);
+  border-bottom-color: var(--swiss-red);
+}
+
+.why-strip-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.why-strip-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin-bottom: 40px;
+}
+
+body.dark-mode .why-strip-title,
+[data-theme="dark"] .why-strip-title {
+  color: #F8FAFC;
+}
+
+.why-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.why-strip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-left: 40px;
+  border-left: 1px solid #C9D6E6;
+}
+
+.why-strip-item:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+body.dark-mode .why-strip-item,
+[data-theme="dark"] .why-strip-item {
+  border-color: #334155;
+}
+
+.why-strip-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.why-strip-item h3,
+.why-strip-ai h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+body.dark-mode .why-strip-item h3,
+[data-theme="dark"] .why-strip-item h3,
+body.dark-mode .why-strip-ai h3,
+[data-theme="dark"] .why-strip-ai h3 {
+  color: #F8FAFC;
+}
+
+.why-strip-item p,
+.why-strip-ai p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+body.dark-mode .why-strip-item p,
+[data-theme="dark"] .why-strip-item p,
+body.dark-mode .why-strip-ai p,
+[data-theme="dark"] .why-strip-ai p {
+  color: #94A3B8;
+}
+
+.why-strip-ai {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #C9D6E6;
+}
+
+body.dark-mode .why-strip-ai,
+[data-theme="dark"] .why-strip-ai {
+  border-top-color: #334155;
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 900px) {
@@ -492,6 +608,47 @@ body.dark-mode .premium-header h2,
   .hero-trust-pair { gap: 10px; }
   .tools-grid { grid-template-columns: 1fr 1fr; }
   .premium-grid { grid-template-columns: 1fr; }
+
+  .why-strip {
+    padding: 40px 20px;
+  }
+
+  .why-strip-title {
+    font-size: 24px;
+    margin-bottom: 28px;
+  }
+
+  .why-strip-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .why-strip-item {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 24px;
+    border-top: 1px solid #C9D6E6;
+  }
+
+  .why-strip-item:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .why-strip-item h3,
+  .why-strip-ai h3 {
+    font-size: 18px;
+  }
+
+  .why-strip-item p,
+  .why-strip-ai p {
+    font-size: 15px;
+  }
+
+  .why-strip-ai {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
 
   .nav-link-btn {
     display: block !important;

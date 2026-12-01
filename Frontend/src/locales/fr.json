@@ -26,13 +26,14 @@
 
     "why": {
     "title": "Pourquoi SwissSimple ?",
-    "item1_title": "Deux cantons, deux factures",
-    "item1_desc": "Le même revenu, le même statut, la même famille — calculé une fois à Vaud, une fois à Fribourg. Le montant exact que vous gagnez ou perdez par an, impôt fédéral, cantonal et communal compris.",
-    "item2_title": "Un rapport PDF, pas une capture d'écran",
-    "item2_desc": "Les simulateurs Déménagement et Retraite exportent le détail complet — revenus, déductions, impôts, primes, rentes — en PDF daté. De quoi le montrer à votre fiduciaire, votre banque ou votre employeur.",
+    "item1_title": "Un déménagement en vue ?",
+    "item1_desc": "Le module Déménagement calcule, après votre déménagement, le montant exact que vous gagnez ou perdez chaque année, en tenant compte des impôts et de la prime LAMal des lieux de départ et d'arrivée, en plus de certains frais de déménagement.",
+    "item2_title": "Bientôt à la retraite ?",
+    "item2_desc": "Le module Retraite calcule votre rente totale mensuelle (AVS et LPP), le manque à vivre qui reste chaque mois, et les leviers pour le combler : rachats, année de départ, pilier 3a.",
     "item3_title": "Partagez un lien, pas un tableau",
-    "item3_desc": "Un lien contient votre simulation. Le destinataire l'ouvre pré-remplie et voit les mêmes chiffres, sans compte et sans ressaisie."
-  },
+    "item3_desc": "Un lien contient votre simulation. Le destinataire l'ouvre pré-remplie et voit les mêmes chiffres, sans compte et sans ressaisie. Idéal pour décider à deux.",
+    "item4_title": "Une IA qui cite ses sources",
+    "item4_desc": "Posez votre question en langage courant. La réponse cite les lois cantonales et leurs sources, sans jargon."},
 
   "free": {
     "title": "Nos outils gratuits et individuels",

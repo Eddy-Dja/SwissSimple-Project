@@ -26,12 +26,14 @@
 
     "why": {
     "title": "Warum SwissSimple?",
-    "item1_title": "Zwei Kantone, zwei Rechnungen",
-    "item1_desc": "Gleiches Einkommen, gleicher Status, gleiche Familie — einmal für Waadt, einmal für Freiburg gerechnet. Der genaue Betrag, den Sie pro Jahr gewinnen oder verlieren, inklusive Bundes-, Kantons- und Gemeindesteuer.",
-    "item2_title": "Ein PDF-Bericht, kein Screenshot",
-    "item2_desc": "Die Simulatoren Umzug und Rente exportieren die vollständige Aufschlüsselung — Einkommen, Abzüge, Steuern, Prämien, Renten — als datiertes PDF. Für Treuhänder, Bank oder Arbeitgeber.",
+    "item1_title": "Umzug geplant?",
+    "item1_desc": "Das Modul Umzug berechnet nach Ihrem Umzug den genauen Betrag, den Sie jedes Jahr gewinnen oder verlieren, unter Berücksichtigung der Steuern und der KVG-Prämie am bisherigen und am neuen Wohnort sowie bestimmter Umzugskosten.",
+    "item2_title": "Demnächst im Ruhestand?",
+    "item2_desc": "Das Rentenmodul berechnet Ihre monatliche Gesamtrente (AHV und BVG), die Lücke zum angestrebten Einkommen und die Hebel, um sie zu schliessen: Einkäufe, Rentenbeginn, Säule 3a.",
     "item3_title": "Ein Link statt einer Tabelle",
-    "item3_desc": "Ein Link enthält Ihre Simulation. Der Empfänger öffnet sie vorausgefüllt und sieht dieselben Zahlen — ohne Konto, ohne Nachtippen."
+    "item3_desc": "Ein Link enthält Ihre Simulation. Der Empfänger öffnet sie vorausgefüllt und sieht dieselben Zahlen, ohne Konto, ohne Nachtippen. Ideal, um zu zweit zu entscheiden.",
+    "item4_title": "Eine KI, die ihre Quellen nennt",
+    "item4_desc": "Stellen Sie Ihre Frage in Alltagssprache. Die Antwort nennt kantonale Gesetze und Quellen, ohne Fachjargon."
   },
 
   "free": {

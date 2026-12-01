@@ -48,7 +48,7 @@ export default function Home() {
   return (
     <div className="swiss-app">
 
-  <SEO title={t('seo.home_title')} description={t('seo.home_desc')} path="/" />
+      <SEO title={t('seo.home_title')} description={t('seo.home_desc')} path="/" />
 
       <header className="hero-section">
         <div className="hero-glow"></div>
@@ -97,6 +97,47 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      <section className="why-strip">
+        <div className="why-strip-inner">
+          <h2 className="why-strip-title">{t('why.title')}</h2>
+
+          <div className="why-strip-grid">
+            <div className="why-strip-item">
+              <span className="why-strip-icon" aria-hidden="true">🧾</span>
+              <div>
+                <h3>{t('why.item1_title')}</h3>
+                <p>{t('why.item1_desc')}</p>
+              </div>
+            </div>
+
+            <div className="why-strip-item">
+              <span className="why-strip-icon" aria-hidden="true">📄</span>
+              <div>
+                <h3>{t('why.item2_title')}</h3>
+                <p>{t('why.item2_desc')}</p>
+              </div>
+            </div>
+
+            <div className="why-strip-item">
+              <span className="why-strip-icon" aria-hidden="true">🔗</span>
+              <div>
+                <h3>{t('why.item3_title')}</h3>
+                <p>{t('why.item3_desc')}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Ligne IA, pleine largeur sous les trois colonnes */}
+          <div className="why-strip-ai">
+            <span className="why-strip-icon" aria-hidden="true">🤖</span>
+            <div>
+              <h3>{t('why.item4_title')}</h3>
+              <p>{t('why.item4_desc')}</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="free-tools-section">
         <div className="container">
