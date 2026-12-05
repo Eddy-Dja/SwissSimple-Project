@@ -246,13 +246,15 @@ body.dark-mode .hero-trust-main,
    FREE TOOLS SECTION (4 cartes = 4 modules)
    ============================================================ */
 .free-tools-section {
-  padding: 80px 0;
+  padding: 80px 0 40px;              /* 40px en bas : la ligne reste proche des cartes */
   background-color: #DDE7F3;
+  border-bottom: 3px solid #8B5CF6;  /* troisième séparateur, violet */
 }
 
 body.dark-mode .free-tools-section,
 [data-theme="dark"] .free-tools-section {
   background-color: #111827;
+  border-bottom-color: #A78BFA;      /* violet plus clair pour le contraste */
 }
 
 .free-tools-section .section-title {
