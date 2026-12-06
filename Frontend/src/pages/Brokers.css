@@ -1,0 +1,280 @@
+/* ============================================================ */
+/* Page Brokers — thème clair / sombre                          */
+/* ============================================================ */
+.brk-page {
+  --brk-bg: #ffffff;
+  --brk-soft: #f4f6f8;
+  --brk-border: #e2e8f0;
+  --brk-text: #1a202c;
+  --brk-muted: #64748b;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 20px 72px;
+}
+
+body.dark .brk-page,
+body.dark-mode .brk-page,
+.dark .brk-page,
+.dark-mode .brk-page,
+[data-theme="dark"] .brk-page {
+  --brk-bg: #1e293b;
+  --brk-soft: #263449;
+  --brk-border: #475569;
+  --brk-text: #f8fafc;
+  --brk-muted: #cbd5e1;
+}
+
+/* ============================================================ */
+/* HERO                                                          */
+/* ============================================================ */
+.brk-hero { max-width: 780px; padding: 24px 0 8px; }
+
+.brk-eyebrow {
+  display: inline-block; margin-bottom: 18px; padding: 6px 12px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #da291c; background: rgba(218, 41, 28, .09); border-radius: 999px;
+}
+
+body.dark .brk-eyebrow,
+body.dark-mode .brk-eyebrow,
+.dark .brk-eyebrow,
+[data-theme="dark"] .brk-eyebrow {
+  color: #fca5a5;
+  background: rgba(218, 41, 28, .2);
+}
+
+.brk-title {
+  font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15;
+  font-weight: 800; letter-spacing: -.02em; color: var(--brk-text);
+}
+
+.brk-sub {
+  margin-top: 16px; max-width: 640px;
+  font-size: 1.05rem; line-height: 1.7; color: var(--brk-muted);
+}
+
+/* ============================================================ */
+/* BOUTONS                                                       */
+/* ============================================================ */
+.brk-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+.brk-btn {
+  display: inline-block; padding: 13px 22px; border-radius: 10px;
+  font-size: .95rem; font-weight: 600; text-decoration: none;
+  background: #0b0f19; color: #fff; border: 1px solid #0b0f19;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.brk-btn:hover { transform: translateY(-2px); opacity: .92; }
+
+body.dark .brk-btn,
+body.dark-mode .brk-btn,
+.dark .brk-btn,
+[data-theme="dark"] .brk-btn {
+  background: #ffffff;
+  color: #0b0f19;
+  border-color: #ffffff;
+}
+body.dark .brk-btn:hover,
+body.dark-mode .brk-btn:hover,
+.dark .brk-btn:hover,
+[data-theme="dark"] .brk-btn:hover {
+  opacity: .85;
+}
+
+.brk-btn-ghost { background: transparent; color: var(--brk-text); border-color: var(--brk-border); }
+.brk-btn-ghost:hover { background: var(--brk-soft); }
+
+body.dark .brk-btn-ghost,
+body.dark-mode .brk-btn-ghost,
+.dark .brk-btn-ghost,
+[data-theme="dark"] .brk-btn-ghost {
+  background: transparent;
+  color: #ffffff;
+  border-color: #64748b;
+}
+body.dark .brk-btn-ghost:hover,
+body.dark-mode .brk-btn-ghost:hover,
+.dark .brk-btn-ghost:hover,
+[data-theme="dark"] .brk-btn-ghost:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+
+.brk-note { margin-top: 12px; font-size: .82rem; color: var(--brk-muted); }
+
+/* ============================================================ */
+/* PROOFS                                                        */
+/* ============================================================ */
+.brk-proofs {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin: 44px 0 8px;
+}
+.brk-proof {
+  padding: 18px; border-radius: 12px;
+  background: var(--brk-soft); border: 1px solid var(--brk-border);
+}
+.brk-proof h3 { margin-bottom: 6px; font-size: .95rem; font-weight: 700; color: var(--brk-text); }
+.brk-proof p { font-size: .88rem; line-height: 1.6; color: var(--brk-muted); }
+
+/* ============================================================ */
+/* SECTIONS                                                      */
+/* ============================================================ */
+.brk-section { margin-top: 56px; }
+.brk-h2 {
+  margin-bottom: 18px; font-size: 1.45rem;
+  font-weight: 800; letter-spacing: -.01em; color: var(--brk-text);
+}
+.brk-p { max-width: 720px; margin-bottom: 14px; font-size: 1rem; line-height: 1.75; color: var(--brk-text); }
+
+/* ============================================================ */
+/* FORMATS — cartes tarifaires                                   */
+/* ============================================================ */
+.brk-formats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+.brk-card {
+  padding: 24px; border-radius: 14px;
+  background: var(--brk-bg); border: 1px solid var(--brk-border);
+}
+.brk-card-hi {
+  border-color: #da291c;
+  box-shadow: 0 10px 30px rgba(11, 15, 25, .07);
+}
+
+body.dark .brk-card-hi,
+body.dark-mode .brk-card-hi,
+.dark .brk-card-hi,
+[data-theme="dark"] .brk-card-hi {
+  border-color: #ef4444;
+  box-shadow: 0 10px 30px rgba(239, 68, 68, .15);
+}
+
+.brk-card h3 { margin-bottom: 16px; font-size: 1.05rem; font-weight: 700; color: var(--brk-text); }
+
+/* --- Lignes de prix (mise en place / suivi) --- */
+.brk-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--brk-border);
+}
+
+.brk-price-row--monthly {
+  border-bottom: none;
+  padding-top: 6px;
+}
+
+.brk-price-label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--brk-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.brk-price-value {
+  font-size: 1.65rem;              /* ⬅️ mise en place : plus grand */
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--brk-text);
+}
+
+.brk-price-value--monthly {
+  font-size: 1.4rem;               /* ⬅️ abonnement : plus petit */
+  font-weight: 800;
+}
+Aide
+/* En mode clair, forcer le noir pur pour bien ressortir */
+body:not(.dark):not(.dark-mode) .brk-price-value,
+[data-theme="light"] .brk-price-value {
+  color: #0b0f19;
+}
+
+/* Note sous le prix mensuel */
+.brk-monthly-note {
+  margin-top: 10px;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--brk-muted);
+}
+
+.brk-card-text {
+  margin: 18px 0 14px;
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--brk-muted);
+}
+
+.brk-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.brk-list li {
+  position: relative; padding-left: 20px;
+  font-size: .9rem; line-height: 1.5; color: var(--brk-text);
+}
+.brk-list li::before {
+  content: ""; position: absolute; left: 4px; top: .55em;
+  width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+}
+
+body.dark .brk-list li::before,
+body.dark-mode .brk-list li::before,
+.dark .brk-list li::before,
+[data-theme="dark"] .brk-list li::before {
+  background: #34d399;
+}
+
+.brk-switch {
+  margin: 24px auto 0;
+  max-width: 720px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--brk-text);
+}
+
+body.dark .brk-switch,
+body.dark-mode .brk-switch,
+.dark .brk-switch,
+[data-theme="dark"] .brk-switch {
+  color: #f8fafc;
+}
+/* ============================================================ */
+/* FIGURE                                                        */
+/* ============================================================ */
+.brk-figure { margin: 56px 0 0; }
+.brk-figure img {
+  display: block; width: 100%; height: auto;
+  border-radius: 14px; border: 1px solid var(--brk-border);
+}
+.brk-figure figcaption { margin-top: 10px; font-size: .78rem; color: var(--brk-muted); text-align: center; }
+
+/* ============================================================ */
+/* SECTION FINALE                                                */
+/* ============================================================ */
+.brk-final {
+  margin-top: 56px; padding: 32px 24px; border-radius: 14px;
+  background: var(--brk-soft); border: 1px solid var(--brk-border);
+}
+.brk-final .brk-btn { margin-top: 8px; }
+
+/* ============================================================ */
+/* MENTIONS LÉGALES                                              */
+/* ============================================================ */
+.brk-legal {
+  margin-top: 40px; padding-top: 18px;
+  border-top: 1px solid var(--brk-border);
+  font-size: .78rem; line-height: 1.6; color: var(--brk-muted);
+}
+
+/* ============================================================ */
+/* RESPONSIVE                                                    */
+/* ============================================================ */
+@media (max-width: 760px) {
+  .brk-page { padding: 0 16px 56px; }
+  .brk-proofs { grid-template-columns: 1fr; }
+  .brk-formats { grid-template-columns: 1fr; }
+}
+
+.brk-demo { margin-top: 56px; }
+.brk-demo .brk-btn { margin-top: 6px; }

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { useTranslation } from 'react-i18next';
 import { useAuth } from './context/AuthContext';
 import { useState, useEffect, lazy, Suspense } from 'react';
+import type { ReactNode } from 'react';
 
 // Imports Composants Globaux
 import GlobalToolbar from './components/GlobalToolbar';
@@ -28,6 +29,8 @@ const Assurance = lazy(() => import('./modules/assurance_maladie/Assurance'));
 const SimulateurAVS = lazy(() => import('./modules/rente_avs/SimulateurAVS'));
 const SimulateurLPP = lazy(() => import('./modules/rente_lpp/SimulateurLPP'));
 const Classements = lazy(() => import('./modules/classements/Classements'));
+const Brokers = lazy(() => import('./pages/Brokers'));
+const BrandedPage = lazy(() => import('./pages/BrandedPage'));
 
 import './DarkMode.css';
 
@@ -91,6 +94,8 @@ function AppRoutes() {
       <Route path="/simulateur-avs" element={<SimulateurAVS />} />
       <Route path="/simulateur-lpp" element={<SimulateurLPP />} />
       <Route path="/classements" element={<Classements />} />
+      <Route path="/c/:slug" element={<BrandedPage />} />
+      <Route path="/courtiers" element={<Brokers />} />
       <Route path="/dashboard" element={user ? <Dashboard /> : <Navigate to="/" />} />
 
       {/* ===== Version allemande (préfixe /de) ===== */}
@@ -103,12 +108,32 @@ function AppRoutes() {
       <Route path="/de/simulateur-avs" element={<SimulateurAVS />} />
       <Route path="/de/simulateur-lpp" element={<SimulateurLPP />} />
       <Route path="/de/classements" element={<Classements />} />
+      <Route path="/de/c/:slug" element={<BrandedPage />} />
+      <Route path="/de/courtiers" element={<Brokers />} />
       <Route path="/de/dashboard" element={user ? <Dashboard /> : <Navigate to="/de" />} />
 
       {/* ===== Routes inconnues ===== */}
       <Route path="/de/*" element={<Navigate to="/de" />} />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
+  );
+}
+
+function Layout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const isBare = pathname.startsWith('/c/') || pathname.startsWith('/de/c/');
+
+  if (isBare) {
+    return <div style={{ minHeight: '100vh' }}>{children}</div>;
+  }
+
+  return (
+    <>
+      <GlobalToolbar />
+      <GlobalNavbar />
+      <div style={{ minHeight: '80vh', paddingTop: '110px' }}>{children}</div>
+      <SiteFooter />
+    </>
   );
 }
 
@@ -142,21 +167,17 @@ function App() {
     }
   }, [recoveryMode]);
 
-  return (
+    return (
     <BrowserRouter>
-      <LangSync />         {/* synchronise langue <-> URL (/de/...) */}
-      <GlobalToolbar />
-      <GlobalNavbar />
-      <ScrollToHash />      {/* saute aux ancres (#copilot) */}
-      <ScrollToTop />        {/* remonte en haut */}
+      <LangSync />
+      <ScrollToHash />
+      <ScrollToTop />
 
-      <div style={{ minHeight: '80vh', paddingTop: '110px' }}>
+      <Layout>
         <Suspense fallback={<RouteChunkFallback />}>
           <AppRoutes />
         </Suspense>
-      </div>
-
-      <SiteFooter />
+      </Layout>
 
       <AuthModal
         isOpen={isAuthModalOpen}
@@ -174,9 +195,8 @@ function App() {
           }
         }}
       />
-
     </BrowserRouter>
   );
-}
+  }
 
 export default App;

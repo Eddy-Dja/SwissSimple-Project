@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate';
 import { useTranslation } from 'react-i18next';
 import './Home.css';
-import SEO from '../components/SEO';   // adapte le chemin relatif à l'emplacement du fichier
+import SEO from '../components/SEO';
 
 export default function Home() {
   // Navigation localisée : conserve le préfixe /de pour les visiteurs allemands
@@ -44,6 +44,8 @@ export default function Home() {
     if (document.fonts) document.fonts.ready.then(fit);  // webfonts chargées
     return () => window.removeEventListener('resize', fit);
   }, [i18n.language]);
+
+  const isDe = i18n.language.startsWith('de');
 
   return (
     <div className="swiss-app">
@@ -202,6 +204,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ============================================================ */}
+      {/* Ligne séparatrice noire + CTA courtiers (style d'origine)    */}
+      {/* ============================================================ */}
+
+      <div className="brokers-cta-separator">
+        <hr />
+      </div>
+
+      <section className="brokers-cta-section">
+        {/* 👇 En-tête identique à premium-header */}
+        <div className="premium-header">
+          <h2>
+            {isDe
+              ? 'Sie sind Broker und möchten Ihren eigenen Vergleich?'
+              : 'Vous êtes courtier et vous voulez votre propre comparateur ?'}
+          </h2>
+          <p>
+            {isDe
+              ? 'Prämien 2027, BAG-Daten, auf den Rappen genau. Als Whitelabel unter Ihrem Namen, in vier Wochen geliefert.'
+              : "Primes 2027, données OFSP, exact au centime. En marque blanche sous votre nom, livré en quatre semaines."}
+          </p>
+        </div>
+
+        {/* 👇 La carte premium (inchangée) */}
+        <div
+          className="premium-card"
+          onClick={() => navigate('/courtiers')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate('/courtiers'); }}
+        >
+          <div className="premium-badge">
+            {isDe ? 'Angebot' : 'Offre'}
+          </div>
+          <div className="premium-icon">💼</div>
+          <h3>
+            {isDe
+              ? 'Der LAMal-Vergleich, unter Ihrem Namen'
+              : 'Le comparateur LAMal, sous votre nom'}
+          </h3>
+          <p>
+            {isDe
+              ? 'Erhalten Sie Ihren eigenen LAMal-Vergleich – als Link zum Versenden an Ihre Kunden oder direkt in Ihre Website integriert.'
+              : "Obtenez votre propre comparateur LAMal, sous forme d'un lien à envoyer à vos clients ou intégré directement à votre site."}
+          </p>
+          <button className="btn-premium">
+            {isDe ? 'Mehr erfahren →' : 'En savoir plus →'}
+          </button>
+        </div>
+      </section>
     </div>
   );
 }

@@ -12,8 +12,8 @@
   text-align: center;
   position: relative;
   overflow: hidden;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  padding-top: 24px;
+  padding-bottom: 24px;
   background: #ffffff;
 }
 
@@ -85,7 +85,7 @@ body.dark-mode .text-gradient,
 }
 
 /* ============================================================
-   BOUTONS DU HERO (les 4 ensemble, même taille)
+   BOUTONS DU HERO
    ============================================================ */
 
 .btn-hero-primary {
@@ -107,7 +107,6 @@ body.dark-mode .text-gradient,
   background: #2563eb;
 }
 
-/* BOUTON COPILOT (l'IA — la 2e porte d'entrée, mène à l'ancre #copilot) */
 .btn-hero-copilot {
   background: linear-gradient(90deg, #00b7ff, #1aaf1a);
   color: #ffffff;
@@ -160,7 +159,6 @@ body.dark-mode .btn-hero-secondary:hover,
   border-color: #475569;
 }
 
-/* BOUTON ATLAS (même taille que les autres : 32px, harmonisé) */
 .btn-hero-atlas {
   background: linear-gradient(90deg, #C8102E, #8B5CF6);
   color: #ffffff;
@@ -188,7 +186,7 @@ body.dark-mode .btn-hero-atlas,
   box-shadow: none;
 }
 
-/* Ligne de confiance — 2 niveaux : sources officielles puis garanties */
+/* Ligne de confiance */
 .hero-trust {
   display: flex;
   flex-direction: column;
@@ -197,9 +195,9 @@ body.dark-mode .btn-hero-atlas,
   color: var(--text-muted);
   font-size: 0.9rem;
   font-weight: 500;
+  margin-bottom: 24px;      /* ⬅️ équilibre : trust → section suivante */
 }
 
-/* Niveau 1 : données officielles AFC & OFSP (mis en avant) */
 .hero-trust-main {
   font-weight: 600;
   font-size: 0.95rem;
@@ -211,14 +209,12 @@ body.dark-mode .hero-trust-main,
   color: #F8FAFC;
 }
 
-/* Niveau 2 : conteneur pleine largeur (sert de règle pour la mesure JS) */
 .hero-trust-secondary {
   display: flex;
   justify-content: center;
   width: 100%;
 }
 
-/* La ligne des garanties : UNE seule ligne dès 600px (police auto-ajustée en JS) */
 .hero-trust-line {
   display: flex;
   align-items: center;
@@ -227,7 +223,6 @@ body.dark-mode .hero-trust-main,
   gap: 20px;
 }
 
-/* Les 2 garanties courtes : toujours soudées */
 .hero-trust-pair {
   display: inline-flex;
   align-items: center;
@@ -243,25 +238,25 @@ body.dark-mode .hero-trust-main,
 }
 
 /* ============================================================
-   FREE TOOLS SECTION (4 cartes = 4 modules)
+   FREE TOOLS SECTION
    ============================================================ */
 .free-tools-section {
-  padding: 80px 0 40px;              /* 40px en bas : la ligne reste proche des cartes */
+  padding: 64px 0 40px;
   background-color: #DDE7F3;
-  border-bottom: 3px solid #8B5CF6;  /* troisième séparateur, violet */
+  border-bottom: 3px solid #8B5CF6;
 }
 
 body.dark-mode .free-tools-section,
 [data-theme="dark"] .free-tools-section {
   background-color: #111827;
-  border-bottom-color: #A78BFA;      /* violet plus clair pour le contraste */
+  border-bottom-color: #A78BFA;
 }
 
 .free-tools-section .section-title {
   font-size: 36px;
   font-weight: 800;
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 body.dark-mode .free-tools-section .section-title,
@@ -273,7 +268,7 @@ body.dark-mode .free-tools-section .section-title,
   text-align: center;
   color: #475569;
   font-size: 18px;
-  margin-bottom: 60px;
+  margin-bottom: 40px;
 }
 
 body.dark-mode .free-tools-section .section-subtitle,
@@ -334,7 +329,7 @@ body.dark-mode .free-tools-section .section-subtitle,
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   transition: transform 0.3s ease;
 }
 
@@ -350,14 +345,14 @@ body.dark-mode .free-tools-section .section-subtitle,
 .tool-card h3 {
   font-size: 20px;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .tool-card p {
   font-size: 15px;
   color: var(--text-muted);
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .tool-cta {
@@ -371,7 +366,7 @@ body.dark-mode .free-tools-section .section-subtitle,
    PREMIUM SECTION
    ============================================================ */
 .premium-section {
-  padding: 100px 20px 120px;
+  padding: 64px 20px 64px;
   max-width: 1100px;
   margin: 0 auto;
   background-color: #fff;
@@ -384,7 +379,7 @@ body.dark-mode .premium-section,
 
 .premium-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 40px;
 }
 
 .premium-header h2 {
@@ -452,7 +447,7 @@ body.dark-mode .premium-header h2,
 
 .premium-icon {
   font-size: 48px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   display: block;
 }
 
@@ -467,7 +462,7 @@ body.dark-mode .premium-header h2,
   color: #94A3B8;
   font-size: 16px;
   line-height: 1.6;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   position: relative;
 }
 
@@ -491,13 +486,10 @@ body.dark-mode .premium-header h2,
 
 /* ============================================================
    BANDEAU « POURQUOI SWISSSIMPLE »
-   Contenu informatif : aucun fond de carte, aucune bordure
-   autour de chaque item, aucun survol. Il ne doit pas imiter
-   les cartes cliquables.
    ============================================================ */
 
 .why-strip {
-  padding: 56px 20px;
+  padding: 64px 20px;
   background: #E8F1FC;
   border-top: 3px solid var(--primary-blue);
   border-bottom: 3px solid var(--swiss-red);
@@ -592,7 +584,7 @@ body.dark-mode .why-strip-ai p,
   align-items: flex-start;
   gap: 16px;
   margin-top: 40px;
-  padding-top: 28px;
+  padding-top: 32px;
   border-top: 1px solid #C9D6E6;
 }
 
@@ -617,7 +609,7 @@ body.dark-mode .why-strip-ai,
 
   .why-strip-title {
     font-size: 24px;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
   .why-strip-grid {
@@ -628,7 +620,7 @@ body.dark-mode .why-strip-ai,
   .why-strip-item {
     padding-left: 0;
     border-left: none;
-    padding-top: 24px;
+    padding-top: 32px;
     border-top: 1px solid #C9D6E6;
   }
 
@@ -648,8 +640,8 @@ body.dark-mode .why-strip-ai,
   }
 
   .why-strip-ai {
-    margin-top: 28px;
-    padding-top: 24px;
+    margin-top: 32px;
+    padding-top: 32px;
   }
 
   .nav-link-btn {
@@ -727,7 +719,7 @@ body.dark-mode .tool-card p,
   color: #94A3B8;
 }
 
-/* Icônes en mode sombre (fonds pastel -> fond sombre) */
+/* Icônes en mode sombre */
 body.dark-mode .blue-icon,
 .dark-mode .blue-icon,
 [data-theme="dark"] .blue-icon {
@@ -750,4 +742,34 @@ body.dark-mode .purple-icon,
 .dark-mode .purple-icon,
 [data-theme="dark"] .purple-icon {
   background: rgba(139, 92, 246, 0.15);
+}
+
+/* ============================================================ */
+/* Ligne séparatrice NOIRE — même format que les traits du haut */
+/* ============================================================ */
+.brokers-cta-separator {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.brokers-cta-separator hr {
+  border: none;
+  border-top: 3px solid #0b0f19;
+  margin: 0;
+  width: 100%;
+}
+
+/* Mode sombre : la ligne devient blanche */
+body.dark .brokers-cta-separator hr,
+body.dark-mode .brokers-cta-separator hr,
+.dark .brokers-cta-separator hr,
+[data-theme="dark"] .brokers-cta-separator hr {
+  border-top-color: #ffffff;
+}
+
+.brokers-cta-section {
+  margin: 64px auto 64px;
+  max-width: 1080px;
+  padding: 0 20px;
 }
