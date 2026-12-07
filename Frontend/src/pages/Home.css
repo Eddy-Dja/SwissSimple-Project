@@ -773,3 +773,11 @@ body.dark-mode .brokers-cta-separator hr,
   max-width: 1080px;
   padding: 0 20px;
 }
+@media (max-width: 600px) {
+  .hero-container-simple { padding: 0 26px; }
+  .hero-section h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+}
