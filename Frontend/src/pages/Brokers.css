@@ -150,7 +150,7 @@ body.dark-mode .brk-card-hi,
 
 .brk-card h3 { margin-bottom: 16px; font-size: 1.05rem; font-weight: 700; color: var(--brk-text); }
 
-/* --- Lignes de prix (mise en place / suivi) --- */
+/* --- Lignes de prix (mise en place / abonnement) --- */
 .brk-price-row {
   display: flex;
   align-items: baseline;
@@ -174,24 +174,24 @@ body.dark-mode .brk-card-hi,
 }
 
 .brk-price-value {
-  font-size: 1.65rem;              /* ⬅️ mise en place : plus grand */
+  font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -.02em;
   color: var(--brk-text);
 }
 
 .brk-price-value--monthly {
-  font-size: 1.4rem;               /* ⬅️ abonnement : plus petit */
+  font-size: 1.4rem;
   font-weight: 800;
 }
-Aide
+
 /* En mode clair, forcer le noir pur pour bien ressortir */
 body:not(.dark):not(.dark-mode) .brk-price-value,
 [data-theme="light"] .brk-price-value {
   color: #0b0f19;
 }
 
-/* Note sous le prix mensuel */
+/* Note sous l'abonnement */
 .brk-monthly-note {
   margin-top: 10px;
   font-size: .8rem;
@@ -223,6 +223,20 @@ body.dark-mode .brk-list li::before,
   background: #34d399;
 }
 
+/* Séparateur entre mise en place et abonnement */
+.brk-divider {
+  margin: 20px 0 12px;
+  border: 0;
+  border-top: 2px solid #8b5cf6;
+}
+
+body.dark .brk-divider,
+body.dark-mode .brk-divider,
+.dark .brk-divider,
+[data-theme="dark"] .brk-divider {
+  border-top-color: #a78bfa;
+}
+
 .brk-switch {
   margin: 24px auto 0;
   max-width: 720px;
@@ -239,15 +253,34 @@ body.dark-mode .brk-switch,
 [data-theme="dark"] .brk-switch {
   color: #f8fafc;
 }
+
 /* ============================================================ */
-/* FIGURE                                                        */
+/* FAQ                                                           */
 /* ============================================================ */
-.brk-figure { margin: 56px 0 0; }
-.brk-figure img {
-  display: block; width: 100%; height: auto;
-  border-radius: 14px; border: 1px solid var(--brk-border);
+.brk-faq {
+  max-width: 780px;
+  margin: 0;
+  border-top: 1px solid var(--brk-border);
 }
-.brk-figure figcaption { margin-top: 10px; font-size: .78rem; color: var(--brk-muted); text-align: center; }
+
+.brk-faq-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--brk-border);
+}
+
+.brk-faq-item dt {
+  margin-bottom: 6px;
+  font-size: .98rem;
+  font-weight: 700;
+  color: var(--brk-text);
+}
+
+.brk-faq-item dd {
+  margin: 0;
+  font-size: .93rem;
+  line-height: 1.7;
+  color: var(--brk-muted);
+}
 
 /* ============================================================ */
 /* SECTION FINALE                                                */
@@ -278,3 +311,15 @@ body.dark-mode .brk-switch,
 
 .brk-demo { margin-top: 56px; }
 .brk-demo .brk-btn { margin-top: 6px; }
+
+.brk-contact {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--brk-muted);
+}
+
+.brk-contact a {
+  color: var(--brk-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

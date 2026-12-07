@@ -222,8 +222,8 @@ export default function Home() {
           </h2>
           <p>
             {isDe
-              ? 'Prämien 2027, BAG-Daten, auf den Rappen genau. Als Whitelabel unter Ihrem Namen, in vier Wochen geliefert.'
-              : "Primes 2027, données OFSP, exact au centime. En marque blanche sous votre nom, livré en quatre semaines."}
+              ? 'Prämien 2027, BAG-Daten, auf den Rappen genau für die Grundversicherung. Als Whitelabel unter Ihrem Namen, unter vier Wochen geliefert.'
+              : "Primes 2027, données OFSP, exact au centime sur l'assurance de base. En marque blanche sous votre nom, livré en moins de quatre semaines."}
           </p>
         </div>
 

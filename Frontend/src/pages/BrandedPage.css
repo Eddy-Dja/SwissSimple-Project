@@ -13,6 +13,8 @@ body.dark-mode .branded,
   color: #f1f5f9;
 }
 
+/* ---------- Bandeau démo ---------- */
+
 .branded-demo-bar {
   padding: 7px 12px;
   background: #0b0f19;
@@ -30,15 +32,17 @@ body.dark-mode .branded-demo-bar,
   color: #e2e8f0;
 }
 
+/* ---------- En-tête de marque ---------- */
+
 .branded-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 22px 20px 18px;
+  padding: 18px 20px;
   border-bottom: 2px solid var(--brand);
 }
 
@@ -47,6 +51,13 @@ body.dark-mode .branded-demo-bar,
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--brand);
+}
+
+.branded-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .branded-tag {
@@ -61,11 +72,181 @@ body.dark-mode .branded-tag,
   color: #94a3b8;
 }
 
+/* Le bouton de langue garde le style du site, mais reste lisible
+   sur le fond de l'en-tête en mode sombre. */
+body.dark-mode .branded-tools .toolbar-btn {
+  background: #334155;
+}
+
+body.dark-mode .branded-tools .toolbar-btn:hover {
+  background: #3f4756;
+}
+
+/* ---------- Contenu ---------- */
+
 .branded-main {
   max-width: 1100px;
   margin: 0 auto;
   padding: 8px 0 40px;
 }
+
+.branded-block {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 36px 20px 0;
+}
+
+.branded-h2 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #0b0f19;
+}
+
+body.dark .branded-h2,
+body.dark-mode .branded-h2,
+.dark .branded-h2,
+.dark-mode .branded-h2 {
+  color: #f1f5f9;
+}
+
+.branded-p {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+body.dark .branded-p,
+body.dark-mode .branded-p,
+.dark .branded-p,
+.dark-mode .branded-p {
+  color: #cbd5e1;
+}
+
+/* ---------- Avis de démonstration ---------- */
+
+.branded-demo-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--brand);
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+body.dark .branded-demo-note,
+body.dark-mode .branded-demo-note,
+.dark .branded-demo-note,
+.dark-mode .branded-demo-note {
+  background: #121a28;
+  border-color: #243044;
+  border-left-color: var(--brand);
+  color: #cbd5e1;
+}
+
+/* ---------- Formulaire ---------- */
+
+.branded-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.branded-field {
+  display: grid;
+  gap: 5px;
+}
+
+.branded-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+body.dark .branded-field label,
+body.dark-mode .branded-field label,
+.dark .branded-field label,
+.dark-mode .branded-field label {
+  color: #e2e8f0;
+}
+
+.branded-field input,
+.branded-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.92rem;
+  color: #1a202c;
+  background: #ffffff;
+}
+
+body.dark .branded-field input,
+body.dark-mode .branded-field input,
+.dark .branded-field input,
+.dark-mode .branded-field input,
+body.dark .branded-field textarea,
+body.dark-mode .branded-field textarea,
+.dark .branded-field textarea,
+.dark-mode .branded-field textarea {
+  background: #121a28;
+  border-color: #243044;
+  color: #f1f5f9;
+}
+
+.branded-field input:focus,
+.branded-field textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.branded-submit {
+  justify-self: start;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.branded-submit:hover { opacity: 0.9; }
+
+.branded-form-note {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.branded-coords {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.branded-back {
+  padding: 28px 20px 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.branded-back a { color: #64748b; }
+
+.branded-warning {
+  padding: 0 20px;
+}
+
+/* ---------- Pied de page ---------- */
 
 .branded-footer {
   padding: 18px 20px 28px;
@@ -75,6 +256,15 @@ body.dark-mode .branded-tag,
   color: #94a3b8;
 }
 
+.branded-footer p {
+  margin: 0;
+}
+
+.branded-footer-note {
+  margin-top: 6px;
+  opacity: 0.85;
+}
+
 body.dark .branded-footer,
 body.dark-mode .branded-footer,
 .dark .branded-footer,
@@ -82,6 +272,8 @@ body.dark-mode .branded-footer,
   border-top-color: #243044;
   color: #94a3b8;
 }
+
+/* ---------- Page inexistante ---------- */
 
 .branded-missing {
   display: grid;
