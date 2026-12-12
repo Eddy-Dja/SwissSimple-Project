@@ -65,7 +65,7 @@ const GlobalToolbar: React.FC = () => {
         {!isHome && (
           <div className="toolbar-left">
             <button className="toolbar-btn back-btn-global" onClick={() => navigate('/')}>
-              ← {t('hub.back')}
+              <span aria-hidden="true">←</span>{' '}{t('hub.back')}
             </button>
           </div>
         )}

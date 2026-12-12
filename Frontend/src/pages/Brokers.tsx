@@ -8,8 +8,8 @@ const COPY = {
   fr: {
     metaTitle: 'Comparateur LAMal en marque blanche pour courtiers | SwissSimple',
     metaDesc:
-    "Comparateur de primes LAMal 2027, données OFSP, exact au centime sur l'assurance de base. Livré en marque blanche sous votre nom en moins de quatre semaines.",
-          eyebrow: 'Pour les courtiers',
+      "Comparateur de primes LAMal 2027, données OFSP, exact au centime sur l'assurance de base. Livré en marque blanche sous votre nom en moins de quatre semaines.",
+    eyebrow: 'Pour les courtiers',
     title: 'Le comparateur de primes LAMal, sous votre nom',
     sub: "Primes 2027, données OFSP, exact au centime sur l'assurance de base. Tous les modèles, toutes les franchises. Livré en moins de quatre semaines.",
     cta: 'Prendre 20 minutes',
@@ -20,51 +20,39 @@ const COPY = {
       { t: 'Exact au centime', d: "L'assurance de base est publique et approuvée, donc elle se calcule." },
       { t: 'Marque blanche', d: 'Votre nom, votre logo, votre couleur. Aucun élément SwissSimple visible.' },
     ],
-    formatsTitle: 'Deux formats, un seul outil',
-    formats: [
-      {
-        name: 'Version lien',
-        setupLabel: 'Mise en place',
-        setupPrice: '2 000 CHF',
-        setupPoints: [
-          'Lien à votre logo et à votre couleur',
-          'La page s\'ouvre sur votre canton',
-          'Livrée en moins de quatre semaines',
-        ],
-        text: 'Une page en marque blanche à votre nom, que vous envoyez à vos clients. Aucun accès à votre site nécessaire.',
-        monthlyLabel: 'Abonnement',
-        monthlyPrice: '200 CHF par mois',
-        monthlyPoints: [
-          'Mise à jour annuelle des primes',
-          'Hébergement et support par courriel',
-          'Dépannage en cas de problème',
-        ],
-        monthlyNote: 'Sans durée minimale, résiliable à tout moment.',
-        highlight: false,
-      },
-      {
-        name: 'Version intégrée',
-        setupLabel: 'Mise en place',
-        setupPrice: '3 500 CHF',
-        setupPoints: [
-          'Intégrée par iframe, sans accès au code',
-          'La page s\'ouvre sur votre canton',
-          'Livrée en moins de quatre semaines',
-        ],
-        text: 'Le comparateur directement dans votre site, avec votre identité visuelle.',
-        monthlyLabel: 'Abonnement',
-        monthlyPrice: '300 CHF par mois',
-        monthlyPoints: [
-          'Mise à jour annuelle des primes',
-          'Hébergement et support par courriel',
-          'Dépannage en cas de problème',
-        ],
-        monthlyNote: 'Sans durée minimale, résiliable à tout moment.',
-        highlight: true,
-      },
+    formatsTitle: 'Une seule offre, un seul tarif',
+    offer: {
+      name: 'Le comparateur, tout compris',
+      text: 'Un seul comparateur, un seul tarif. Vous choisissez le placement : lien à votre nom, iframe dans votre site, ou sous-domaine sur votre domaine. Le prix ne change pas.',
+      setupLabel: 'Mise en place',
+      setupPrice: '2 000 CHF',
+      firstPayment:
+        "À la signature : 2 000 CHF de mise en place, plus la licence au prorata des mois restants jusqu'au 31 août.",
+      setupPoints: [
+        'Votre logo, votre couleur, votre canton',
+        'Lien, iframe ou sous-domaine à votre nom',
+        'Livré en moins de quatre semaines',
+      ],
+      licenceLabel: 'Licence annuelle',
+      licencePrice: '500 CHF',
+      licenceNote: 'Du 1er septembre au 31 août, due au prorata à la signature.',
+      licenceExample:
+        'Exemple : signature en avril, 2 000 CHF de mise en place et 5 mois de licence, soit 208 CHF. Puis 500 CHF au 1er septembre.',
+      billing:
+        "Sans engagement au-delà de l'année de service en cours, résiliation avec un préavis d'un mois, au plus tard le 31 juillet.",
+    },
+    licenceTitle: 'Ce que la licence couvre',
+    licenceSub: 'Le comparateur est maintenu pour vous, pas par vous.',
+    licencePoints: [
+      "La mise à jour annuelle des primes, dans les cinq jours ouvrés suivant la publication de l'OFSP",
+      "L'hébergement du service de comparaison et de son infrastructure de données",
+      'Le support par courriel, réponse sous un jour ouvré',
+      "La correction de tout dysfonctionnement, à tout moment de l'année",
     ],
-    switchNote:
-      "Vous pouvez commencer par le lien et passer ensuite à l'intégration quand vous voulez : 1 500 CHF de différence, et 100 CHF de plus par mois.",
+    centralUpdate:
+      'La mise à jour est faite une fois, sur mon infrastructure. Votre comparateur est à jour sans que vous ayez à toucher à quoi que ce soit.',
+    excluded:
+      "Ne sont pas couverts : les nouvelles fonctionnalités, les modifications de votre site, et toute installation sur un serveur que vous administrez. Ces demandes font l'objet d'un devis.",
     demoTitle: 'Voir le comparateur en conditions réelles',
     demoText:
       'Un exemple de marque blanche avec une marque fictive, pour juger du rendu avant de décider.',
@@ -72,20 +60,29 @@ const COPY = {
     whyTitle: 'Ce que ça change pour vous',
     why: [
       "Sur l'assurance de base, la commission est interdite. Ce travail ne vous rapporte rien directement, et il occupe vos collaborateurs chaque automne.",
-      "Le comparateur le fait en quelques secondes. Le temps gagné repart dans le conseil qui vous rémunère : complémentaires, prévoyance, et le reste de la relation.",
+      "En rendez-vous, la prime sort en dix secondes à l'écran, au lieu de cinq minutes dans le fichier de l'OFSP. Le client la voit pendant l'appel, et la complémentaire se place dans la même conversation.",
+      "Sur votre site, la demande reste chez vous, au lieu de partir chez un intermédiaire qui la revend à des courtiers partenaires.",
     ],
     aboutTitle: 'Qui je suis',
     about:
       "Je m'appelle Edgard DJAHOUI, je suis développeur. Je construis, entre autres, des outils pour la santé et la prévoyance en Suisse : primes LAMal, fiscalité, rentes.",
-    faqTitle: 'Les questions qu\'on me pose',
+    faqTitle: "Les questions qu'on me pose",
     faq: [
       {
-        q: "À quoi sert l'abonnement, concrètement ?",
-        a: "À quatre choses. La mise à jour des primes, chaque automne, dès que l'OFSP publie les tarifs de l'année suivante. L'hébergement de la page, pour qu'elle reste en ligne. Le support par courriel : un logo à changer, une question, une correction. Et le dépannage si quelque chose casse. Une page qui n'est pas maintenue finit par afficher des primes fausses, et une prime fausse coûte plus cher que l'abonnement.",
+        q: 'À quoi sert la licence annuelle, concrètement ?',
+        a: "À quatre choses. La mise à jour des primes, dès que l'OFSP publie les tarifs de l'année suivante. L'hébergement du service de comparaison, pour qu'il reste en ligne. Le support par courriel : un logo à changer, une question, une correction. Et le dépannage si quelque chose casse. Une page qui n'est pas maintenue finit par afficher des primes fausses, et une prime fausse coûte plus cher que la licence.",
       },
       {
         q: 'Que se passe-t-il si je veux arrêter ?',
-        a: "Vous arrêtez quand vous voulez, sans préavis. La page reste en ligne jusqu'à la fin du mois déjà payé, puis elle cesse d'être accessible. Vos clients restent vos clients.",
+        a: "Vous arrêtez à la fin de l'année de service en cours, en me prévenant au plus tard le 31 juillet. La page reste en ligne jusqu'au 31 août, puis elle cesse d'être accessible. Vos clients restent vos clients.",
+      },
+      {
+        q: "Et si je signe en cours d'année ?",
+        a: "Vous payez la mise en place, puis la licence au prorata des mois restants jusqu'au 31 août. Si la signature a lieu moins de deux mois avant cette date, la licence démarre directement au 1er septembre suivant.",
+      },
+      {
+        q: 'Quand la mise à jour des primes a-t-elle lieu ?',
+        a: "Chaque année, dans les cinq jours ouvrés qui suivent la publication des primes par l'OFSP, fin septembre. Vous n'avez rien à faire : la mise à jour est faite une fois, sur mon infrastructure, et tous les comparateurs en bénéficient le même jour, des semaines avant la période de changement de caisse.",
       },
       {
         q: 'Mes clients voient-ils SwissSimple quelque part ?',
@@ -95,19 +92,23 @@ const COPY = {
         q: "L'outil remplace-t-il mon analyse ?",
         a: "Non, et c'est volontaire. L'assurance de base est publique, donc elle se calcule. Les complémentaires relèvent du droit privé, leurs primes ne sont pas publiées, donc aucun outil ne peut les calculer. Le comparateur fait le travail fastidieux, vous gardez celui qui vous rémunère.",
       },
+      {
+        q: 'Et si je veux installer le comparateur sur mon propre serveur ?',
+        a: "Ce n'est pas couvert par la licence, et je le déconseille : la mise à jour centralisée ne fonctionne que si le calcul reste sur mon infrastructure. Une installation chez vous fait l'objet d'un devis séparé.",
+      },
     ],
     finalTitle: '20 minutes, sur votre canton',
     finalText:
       "J'ouvre le comparateur sur votre région et je vous montre l'écart de prime réel. Vous décidez ensuite.",
     contactLabel: 'Une question avant de réserver ? Écrivez à',
-      legal:
+    legal:
       "Outil d'aide à la décision. Les primes de l'assurance de base proviennent des données officielles de l'OFSP. Les primes complémentaires ne sont pas calculées.",
   },
   de: {
     metaTitle: 'LAMal-Prämienvergleich als Whitelabel für Broker | SwissSimple',
     metaDesc:
       'LAMal-Prämien 2027, BAG-Daten, auf den Rappen genau für die Grundversicherung. Als Whitelabel unter Ihrem Namen in weniger als vier Wochen geliefert.',
-          eyebrow: 'Für Versicherungsbroker',
+    eyebrow: 'Für Versicherungsbroker',
     title: 'Der LAMal-Prämienvergleich, unter Ihrem Namen',
     sub: 'Prämien 2027, BAG-Daten, auf den Rappen genau für die Grundversicherung. Alle Modelle, alle Franchisen. In weniger als vier Wochen geliefert.',
     cta: '20 Minuten vereinbaren',
@@ -118,51 +119,39 @@ const COPY = {
       { t: 'Auf den Rappen genau', d: 'Die Grundversicherung ist öffentlich und genehmigt, also berechenbar.' },
       { t: 'Whitelabel', d: 'Ihr Name, Ihr Logo, Ihre Farbe. Kein SwissSimple sichtbar.' },
     ],
-    formatsTitle: 'Zwei Varianten, ein Werkzeug',
-    formats: [
-      {
-        name: 'Link-Version',
-        setupLabel: 'Einrichtung',
-        setupPrice: '2 000 CHF',
-        setupPoints: [
-          'Link mit Logo und Farbe Ihres Brokerbüros',
-          'Die Seite öffnet auf Ihrem Kanton',
-          'In weniger als vier Wochen geliefert',
-        ],
-        text: 'Eine Whitelabel-Seite auf Ihren Namen, die Sie Ihren Kunden per E-Mail schicken. Kein Zugriff auf Ihre Website nötig.',
-        monthlyLabel: 'Abonnement',
-        monthlyPrice: '200 CHF pro Monat',
-        monthlyPoints: [
-          'Jährliche Prämien-Aktualisierung',
-          'Hosting und Support per E-Mail',
-          'Behebung bei Problemen',
-        ],
-        monthlyNote: 'Ohne Mindestlaufzeit, jederzeit kündbar.',
-        highlight: false,
-      },
-      {
-        name: 'Integration',
-        setupLabel: 'Einrichtung',
-        setupPrice: '3 500 CHF',
-        setupPoints: [
-          'Per iframe, kein Zugriff auf den Code',
-          'Die Seite öffnet auf Ihrem Kanton',
-          'In weniger als vier Wochen geliefert',
-        ],
-        text: 'Der Vergleich direkt in Ihrer Website, mit Ihrer visuellen Identität.',
-        monthlyLabel: 'Abonnement',
-        monthlyPrice: '300 CHF pro Monat',
-        monthlyPoints: [
-          'Jährliche Prämien-Aktualisierung',
-          'Hosting und Support per E-Mail',
-          'Behebung bei Problemen',
-        ],
-        monthlyNote: 'Ohne Mindestlaufzeit, jederzeit kündbar.',
-        highlight: true,
-      },
+    formatsTitle: 'Ein Angebot, ein Preis',
+    offer: {
+      name: 'Der Vergleich, alles inbegriffen',
+      text: 'Ein Vergleich, ein Preis. Sie wählen die Platzierung: Link unter Ihrem Namen, iframe in Ihrer Website oder Subdomain auf Ihrer Domain. Der Preis bleibt gleich.',
+      setupLabel: 'Einrichtung',
+      setupPrice: '2 000 CHF',
+      firstPayment:
+        'Bei Vertragsabschluss: 2 000 CHF Einrichtung plus die Lizenz anteilig für die verbleibenden Monate bis zum 31. August.',
+      setupPoints: [
+        'Ihr Logo, Ihre Farbe, Ihr Kanton',
+        'Link, iframe oder Subdomain unter Ihrem Namen',
+        'In weniger als vier Wochen geliefert',
+      ],
+      licenceLabel: 'Jahreslizenz',
+      licencePrice: '500 CHF',
+      licenceNote: 'Vom 1. September bis 31. August, bei Vertragsabschluss anteilig fällig.',
+      licenceExample:
+        'Beispiel: Unterschrift im April, 2 000 CHF Einrichtung und 5 Monate Lizenz, also 208 CHF. Danach 500 CHF am 1. September.',
+      billing:
+        'Keine Bindung über das laufende Dienstjahr hinaus, Kündigung mit einer Frist von einem Monat, spätestens am 31. Juli.',
+    },
+    licenceTitle: 'Was die Lizenz abdeckt',
+    licenceSub: 'Der Vergleich wird für Sie gepflegt, nicht von Ihnen.',
+    licencePoints: [
+      'Die jährliche Aktualisierung der Prämien, innerhalb von fünf Arbeitstagen nach der BAG-Publikation',
+      'Das Hosting des Vergleichsdienstes und seiner Dateninfrastruktur',
+      'Der Support per E-Mail, Antwort innerhalb eines Arbeitstages',
+      'Die Behebung von Störungen, jederzeit im Jahr',
     ],
-    switchNote:
-      'Sie können mit dem Link starten und später jederzeit zur Integration wechseln: 1 500 CHF Differenz, und 100 CHF mehr pro Monat.',
+    centralUpdate:
+      'Die Aktualisierung erfolgt einmal, auf meiner Infrastruktur. Ihr Vergleich ist aktuell, ohne dass Sie etwas tun müssen.',
+    excluded:
+      'Nicht enthalten: neue Funktionen, Änderungen an Ihrer Website und jede Installation auf einem Server, den Sie selbst betreiben. Diese Arbeiten werden separat offeriert.',
     demoTitle: 'Den Vergleich in echter Umgebung sehen',
     demoText:
       'Ein Whitelabel-Beispiel mit einer fiktiven Marke, damit Sie das Ergebnis vor der Entscheidung beurteilen können.',
@@ -170,20 +159,29 @@ const COPY = {
     whyTitle: 'Was sich für Sie ändert',
     why: [
       'Auf der Grundversicherung ist die Provision verboten. Diese Arbeit bringt Ihnen direkt nichts, und sie bindet Ihre Mitarbeitenden jeden Herbst.',
-      'Der Vergleich erledigt das in Sekunden. Die gewonnene Zeit fliesst in die Beratung, die Ihnen Umsatz bringt: Zusatzversicherungen, Vorsorge, der Rest der Beziehung.',
+      'Im Gespräch erscheint die Prämie in zehn Sekunden auf dem Bildschirm, statt in fünf Minuten in der BAG-Datei. Der Kunde sieht sie während des Anrufs, und die Zusatzversicherung lässt sich im selben Gespräch platzieren.',
+      'Auf Ihrer Website bleibt die Anfrage bei Ihnen, statt bei einem Vermittler zu landen, der sie an Partnerbroker weiterverkauft.',
     ],
     aboutTitle: 'Wer ich bin',
     about:
       'Ich bin Edgard DJAHOUI, Entwickler. Ich baue unter anderem Werkzeuge für Gesundheit und Vorsorge in der Schweiz: LAMal-Prämien, Steuern, Renten.',
-        faqTitle: 'Die Fragen, die man mir stellt',
+    faqTitle: 'Die Fragen, die man mir stellt',
     faq: [
       {
-        q: 'Wofür ist das Abonnement konkret?',
-        a: 'Für vier Dinge. Das Prämien-Update, jeden Herbst, sobald das BAG die Tarife des Folgejahres publiziert. Das Hosting der Seite, damit sie online bleibt. Den Support per E-Mail: ein Logo ändern, eine Frage, eine Korrektur. Und die Behebung, wenn etwas nicht funktioniert. Eine Seite ohne Wartung zeigt irgendwann falsche Prämien, und eine falsche Prämie kostet mehr als das Abonnement.',
+        q: 'Wofür ist die Jahreslizenz konkret?',
+        a: 'Für vier Dinge. Die Aktualisierung der Prämien, sobald das BAG die Tarife des Folgejahres publiziert. Das Hosting des Vergleichsdienstes, damit er online bleibt. Den Support per E-Mail: ein Logo ändern, eine Frage, eine Korrektur. Und die Behebung von Störungen. Eine Seite ohne Wartung zeigt irgendwann falsche Prämien, und eine falsche Prämie kostet mehr als die Lizenz.',
       },
       {
         q: 'Was passiert, wenn ich aufhören will?',
-        a: 'Sie hören jederzeit auf, ohne Kündigungsfrist. Die Seite bleibt bis zum Ende des bezahlten Monats online, danach ist sie nicht mehr erreichbar. Ihre Kunden bleiben Ihre Kunden.',
+        a: 'Sie hören am Ende des laufenden Dienstjahres auf, wenn Sie mich bis spätestens 31. Juli informieren. Die Seite bleibt bis zum 31. August online, danach ist sie nicht mehr erreichbar. Ihre Kunden bleiben Ihre Kunden.',
+      },
+      {
+        q: 'Und wenn ich mitten im Jahr unterschreibe?',
+        a: 'Sie zahlen die Einrichtung, dann die Lizenz anteilig für die verbleibenden Monate bis zum 31. August. Liegt die Unterschrift weniger als zwei Monate vor diesem Datum, beginnt die Lizenz direkt am 1. September.',
+      },
+      {
+        q: 'Wann findet die Prämien-Aktualisierung statt?',
+        a: 'Jedes Jahr, innerhalb von fünf Arbeitstagen nach der Publikation der Prämien durch das BAG, Ende September. Sie müssen nichts tun: Die Aktualisierung erfolgt einmal, auf meiner Infrastruktur, und alle Vergleiche profitieren am selben Tag davon, Wochen vor der Wechselperiode.',
       },
       {
         q: 'Sehen meine Kunden irgendwo SwissSimple?',
@@ -193,12 +191,16 @@ const COPY = {
         q: 'Ersetzt das Werkzeug meine Beratung?',
         a: 'Nein, und das ist Absicht. Die Grundversicherung ist öffentlich, also berechenbar. Zusatzversicherungen sind Privatrecht, ihre Prämien werden nicht publiziert, also kann kein Werkzeug sie berechnen. Der Vergleich erledigt die mühsame Arbeit, Sie behalten die, die Ihnen Umsatz bringt.',
       },
+      {
+        q: 'Und wenn ich den Vergleich auf meinem eigenen Server installieren will?',
+        a: 'Das ist nicht in der Lizenz enthalten, und ich rate davon ab: Die zentrale Aktualisierung funktioniert nur, wenn die Berechnung auf meiner Infrastruktur läuft. Eine Installation bei Ihnen wird separat offeriert.',
+      },
     ],
     finalTitle: '20 Minuten, für Ihre Region',
     finalText:
       'Ich öffne den Vergleich für Ihre Region und zeige Ihnen die tatsächliche Prämienlücke. Danach entscheiden Sie.',
     contactLabel: 'Eine Frage vor der Buchung? Schreiben Sie an',
-      legal:
+    legal:
       'Hilfsmittel für die Entscheidung. Die Prämien der Grundversicherung stammen aus den offiziellen BAG-Daten. Zusatzversicherungen werden nicht berechnet.',
   },
 } as const;
@@ -225,7 +227,7 @@ export default function Brokers() {
           <p className="brk-eyebrow">{c.eyebrow}</p>
           <h1 className="brk-title">{c.title}</h1>
           <p className="brk-sub">{c.sub}</p>
-                    <div className="brk-actions">
+          <div className="brk-actions">
             <a className="brk-btn" href={CAL_URL} target="_blank" rel="noopener noreferrer">
               {c.cta}
             </a>
@@ -253,59 +255,64 @@ export default function Brokers() {
         <section className="brk-section">
           <h2 className="brk-h2">{c.formatsTitle}</h2>
           <div className="brk-formats">
-            {c.formats.map((f) => (
-              <article
-                key={f.name}
-                className={f.highlight ? 'brk-card brk-card-hi' : 'brk-card'}
-              >
-                <h3>{f.name}</h3>
+            <article className="brk-card brk-card-hi">
+              <h3>{c.offer.name}</h3>
 
-                <div className="brk-price-row">
-                  <span className="brk-price-label">{f.setupLabel}</span>
-                  <span className="brk-price-value">{f.setupPrice}</span>
-                </div>
+              <p className="brk-card-text">{c.offer.text}</p>
 
-                <p className="brk-card-text">{f.text}</p>
+              <div className="brk-price-row">
+                <span className="brk-price-label">{c.offer.setupLabel}</span>
+                <span className="brk-price-value">{c.offer.setupPrice}</span>
+              </div>
 
-                <ul className="brk-list">
-                  {f.setupPoints.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
+              <ul className="brk-list">
+                {c.offer.setupPoints.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
 
-                <hr className="brk-divider" />
+              <hr className="brk-divider" />
 
-                <div className="brk-price-row brk-price-row--monthly">
-                  <span className="brk-price-label">{f.monthlyLabel}</span>
-                  <span className="brk-price-value brk-price-value--monthly">
-                    {f.monthlyPrice}
-                  </span>
-                </div>
+              <div className="brk-price-row brk-price-row--annual">
+                <span className="brk-price-label">{c.offer.licenceLabel}</span>
+                <span className="brk-price-value brk-price-value--annual">
+                  {c.offer.licencePrice}
+                </span>
+              </div>
 
-                <ul className="brk-list brk-list--monthly">
-                  {f.monthlyPoints.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
+              <p className="brk-small-note">{c.offer.licenceNote}</p>
+              <p className="brk-first-payment">{c.offer.firstPayment}</p>
+              <p className="brk-example">{c.offer.licenceExample}</p>
+              <p className="brk-small-note">{c.offer.billing}</p>
+            </article>
 
-                <p className="brk-monthly-note">{f.monthlyNote}</p>
-              </article>
-            ))}
+            <article className="brk-licence">
+              <h3>{c.licenceTitle}</h3>
+              <p className="brk-licence-sub">{c.licenceSub}</p>
+
+              <ul className="brk-list">
+                {c.licencePoints.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+
+              <p className="brk-central-note">{c.centralUpdate}</p>
+              <p className="brk-excluded">{c.excluded}</p>
+            </article>
           </div>
-          <p className="brk-switch">{c.switchNote}</p>
         </section>
 
         <section className="brk-section brk-demo">
           <h2 className="brk-h2">{c.demoTitle}</h2>
           <p className="brk-p">{c.demoText}</p>
-            <a
-              className="brk-btn brk-btn-ghost"
-              href={`${base}/c/demo`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {c.ctaAlt}
-            </a>
+          <a
+            className="brk-btn brk-btn-ghost"
+            href={`${base}/c/demo`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {c.demoCta}
+          </a>
         </section>
 
         <section className="brk-section">
