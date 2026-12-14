@@ -11,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 import Assurance from '../modules/assurance_maladie/Assurance';
 import './BrandedPage.css';
 
+const CAL_URL = 'https://cal.com/edgard-djahoui/courtiers';
+
 interface Brand {
   name: string;
   color: string;
@@ -25,6 +27,7 @@ const BRANDS: Record<string, Brand> = {
 const COPY = {
   fr: {
     demoBar: 'Exemple de marque blanche, marque fictive',
+    demoBarCta: "Voir l'offre pour les courtiers",
     tag: 'Comparateur de primes LAMal 2027',
     aboutTitle: 'Le cabinet',
     aboutText:
@@ -40,7 +43,7 @@ const COPY = {
     submit: 'Envoyer',
     sent: "Démonstration, aucune donnée n'a été envoyée.",
     coords: 'Coordonnées du cabinet, ajoutées à la livraison.',
-    back: 'Retour à la page courtiers',
+    demoBook: 'Réserver une démonstration de 20 minutes',
     footer: "Primes de l'assurance de base, données OFSP",
     footerNote: "Démonstration, aucune donnée n'est collectée.",
     notFound: "Cette page n'existe pas.",
@@ -49,6 +52,7 @@ const COPY = {
   },
   de: {
     demoBar: 'Beispiel einer Whitelabel-Seite, fiktive Marke',
+    demoBarCta: 'Das Angebot für Broker ansehen',
     tag: 'LAMal-Prämienvergleich 2027',
     aboutTitle: 'Das Brokerbüro',
     aboutText:
@@ -64,7 +68,7 @@ const COPY = {
     submit: 'Senden',
     sent: 'Demonstration, es wurden keine Daten gesendet.',
     coords: 'Kontaktdaten des Büros, bei der Lieferung ergänzt.',
-    back: 'Zurück zur Broker-Seite',
+    demoBook: 'Eine Demonstration von 20 Minuten buchen',
     footer: 'Prämien der Grundversicherung, BAG-Daten',
     footerNote: 'Demonstration, es werden keine Daten erfasst.',
     notFound: 'Diese Seite existiert nicht.',
@@ -105,9 +109,12 @@ export default function BrandedPage() {
     }
   }, [isDark]);
 
-  // Le comparateur pose son propre titre SEO. On le remplace par la marque.
+  // Le comparateur pose son propre titre SEO. On le remplace par la marque,
+  // et on signale la démo dans l'onglet.
   useEffect(() => {
-    if (brand) document.title = brand.name;
+    if (brand) {
+      document.title = brand.demo ? `Démo · ${brand.name}` : brand.name;
+    }
   }, [brand, i18n.language]);
 
   const toggleLanguage = () => {
@@ -136,15 +143,22 @@ export default function BrandedPage() {
     <div className="branded" style={{ '--brand': brand.color } as CSSProperties}>
       <Helmet>
         <meta name="robots" content="noindex,nofollow" />
-        <title>{brand.name}</title>
+        <title>{brand.demo ? `Démo · ${brand.name}` : brand.name}</title>
       </Helmet>
 
-      {brand.demo && <div className="branded-demo-bar">{c.demoBar}</div>}
+      {brand.demo && (
+        <div className="branded-demo-bar">
+          <span className="branded-demo-text">{c.demoBar}</span>
+          <Link className="toolbar-btn branded-offer-btn" to={`${base}/courtiers`}>
+            {c.demoBarCta}
+          </Link>
+        </div>
+      )}
 
       <header className="branded-header">
         <span className="branded-name">{brand.name}</span>
 
-                <div className="branded-tools">
+        <div className="branded-tools">
           <span className="branded-tag">{c.tag}</span>
           <button
             type="button"
@@ -206,9 +220,18 @@ export default function BrandedPage() {
           <p className="branded-coords">{c.coords}</p>
         </section>
 
-        <p className="branded-back">
-          <Link to={`${base}/courtiers`}>{c.back}</Link>
-        </p>
+        {brand.demo && (
+          <p className="branded-back">
+            <a
+              className="branded-demo-link"
+              href={CAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {c.demoBook}
+            </a>
+          </p>
+        )}
 
         <div className="branded-warning">
           <div className="avertissement-legal">

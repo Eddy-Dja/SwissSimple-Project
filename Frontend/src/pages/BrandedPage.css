@@ -16,22 +16,72 @@ body.dark-mode .branded,
 /* ---------- Bandeau démo ---------- */
 
 .branded-demo-bar {
-  padding: 7px 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 14px;
   background: #0b0f19;
   color: #ffffff;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
+}
+
+.branded-demo-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
   text-align: center;
 }
 
-body.dark .branded-demo-bar,
-body.dark-mode .branded-demo-bar,
-.dark .branded-demo-bar,
-.dark-mode .branded-demo-bar {
-  background: #1a2333;
-  color: #e2e8f0;
+.branded-demo-bar .toolbar-btn.branded-offer-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  background: #3b82f6;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
+.branded-demo-bar .toolbar-btn.branded-offer-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.branded-demo-bar .toolbar-btn.branded-offer-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.branded-demo-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.branded-demo-link:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 780px) {
+  .branded-demo-bar {
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .branded-demo-text {
+    position: static;
+    transform: none;
+    white-space: normal;
+  }
+}
 /* ---------- En-tête de marque ---------- */
 
 .branded-header {
@@ -237,10 +287,20 @@ body.dark-mode .branded-field textarea,
 .branded-back {
   padding: 28px 20px 0;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
-.branded-back a { color: #64748b; }
+.branded-back .branded-demo-link {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+body.dark .branded-back .branded-demo-link,
+body.dark-mode .branded-back .branded-demo-link,
+.dark .branded-back .branded-demo-link,
+.dark-mode .branded-back .branded-demo-link {
+  color: color-mix(in srgb, var(--brand) 65%, #ffffff);
+}
 
 .branded-warning {
   padding: 0 20px;
