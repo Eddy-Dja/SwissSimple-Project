@@ -39,7 +39,7 @@ const COPY = {
       licenceExample:
         'Exemple : signature en avril, 2 000 CHF de mise en place et 5 mois de licence, soit 208 CHF. Puis 500 CHF au 1er septembre.',
       billing:
-        "Sans engagement au-delà de l'année de service en cours, résiliation avec un préavis d'un mois, au plus tard le 31 juillet.",
+        "Sans engagement au-delà de l'année de service en cours, reconduction tacite, résiliation avec un préavis d'un mois, au plus tard le 31 juillet.",
     },
     licenceTitle: 'Ce que la licence couvre',
     licenceSub: 'Le comparateur est maintenu pour vous, pas par vous.',
@@ -138,7 +138,7 @@ const COPY = {
       licenceExample:
         'Beispiel: Unterschrift im April, 2 000 CHF Einrichtung und 5 Monate Lizenz, also 208 CHF. Danach 500 CHF am 1. September.',
       billing:
-        'Keine Bindung über das laufende Dienstjahr hinaus, Kündigung mit einer Frist von einem Monat, spätestens am 31. Juli.',
+        'Keine Bindung über das laufende Dienstjahr hinaus, stillschweigende Verlängerung, Kündigung mit einer Frist von einem Monat, spätestens am 31. Juli.',
     },
     licenceTitle: 'Was die Lizenz abdeckt',
     licenceSub: 'Der Vergleich wird für Sie gepflegt, nicht von Ihnen.',
@@ -252,6 +252,20 @@ export default function Brokers() {
           ))}
         </section>
 
+        <section className="brk-section brk-demo">
+          <h2 className="brk-h2">{c.demoTitle}</h2>
+          <p className="brk-p">{c.demoText}</p>
+          <a
+            className="brk-btn brk-btn-ghost"
+            href={`${base}/c/demo`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {c.demoCta}
+          </a>
+        </section>
+
+
         <section className="brk-section">
           <h2 className="brk-h2">{c.formatsTitle}</h2>
           <div className="brk-formats">
@@ -302,18 +316,7 @@ export default function Brokers() {
           </div>
         </section>
 
-        <section className="brk-section brk-demo">
-          <h2 className="brk-h2">{c.demoTitle}</h2>
-          <p className="brk-p">{c.demoText}</p>
-          <a
-            className="brk-btn brk-btn-ghost"
-            href={`${base}/c/demo`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {c.demoCta}
-          </a>
-        </section>
+
 
         <section className="brk-section">
           <h2 className="brk-h2">{c.whyTitle}</h2>
