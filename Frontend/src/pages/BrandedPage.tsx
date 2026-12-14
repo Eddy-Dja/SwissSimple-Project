@@ -42,8 +42,9 @@ const COPY = {
     message: 'Votre question',
     submit: 'Envoyer',
     sent: "Démonstration, aucune donnée n'a été envoyée.",
-    coords: 'Coordonnées du cabinet, ajoutées à la livraison.',
-    demoBook: 'Réserver une démonstration de 20 minutes',
+    coords:
+      'Démonstration : les coordonnées du cabinet apparaissent ici sur la page livrée.',
+    demoBook: 'Réserver une démonstration',
     footer: "Primes de l'assurance de base, données OFSP",
     footerNote: "Démonstration, aucune donnée n'est collectée.",
     notFound: "Cette page n'existe pas.",
@@ -66,11 +67,12 @@ const COPY = {
     phone: 'Telefon',
     message: 'Ihre Frage',
     submit: 'Senden',
-    sent: 'Demonstration, es wurden keine Daten gesendet.',
-    coords: 'Kontaktdaten des Büros, bei der Lieferung ergänzt.',
-    demoBook: 'Eine Demonstration von 20 Minuten buchen',
+    sent: 'Demo, es wurden keine Daten gesendet.',
+    coords:
+      'Demo: Die Kontaktdaten des Büros erscheinen hier auf der gelieferten Seite.',
+    demoBook: 'Eine Demo buchen',
     footer: 'Prämien der Grundversicherung, BAG-Daten',
-    footerNote: 'Demonstration, es werden keine Daten erfasst.',
+    footerNote: 'Demo, es werden keine Daten erfasst.',
     notFound: 'Diese Seite existiert nicht.',
     backHome: 'Zurück',
     theme: 'Heller oder dunkler Modus',
@@ -79,7 +81,7 @@ const COPY = {
 
 export default function BrandedPage() {
   const { slug = '' } = useParams();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname, search, hash } = useLocation();
 
@@ -109,13 +111,36 @@ export default function BrandedPage() {
     }
   }, [isDark]);
 
+  // Onglet : l'icône du site n'a rien à faire sur une page de marque blanche.
+  useEffect(() => {
+    if (!brand) return;
+    const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!link) return;
+    const previous = link.href;
+    const initials = brand.name
+      .split(/\s+/)
+      .map((w) => w[0] ?? '')
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+      `<rect width="32" height="32" rx="7" fill="${brand.color}"/>` +
+      '<text x="16" y="22" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"' +
+      ` font-size="15" font-weight="700" fill="#ffffff">${initials}</text></svg>`;
+    link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    return () => {
+      link.href = previous;
+    };
+  }, [brand]);
+
   // Le comparateur pose son propre titre SEO. On le remplace par la marque,
   // et on signale la démo dans l'onglet.
   useEffect(() => {
-    if (brand) {
-      document.title = brand.demo ? `Démo · ${brand.name}` : brand.name;
-    }
-  }, [brand, i18n.language]);
+    if (!brand) return;
+    const label = brand.demo ? (isDe ? 'Demo' : 'Démo') : '';
+    document.title = label ? `${label} · ${brand.name}` : brand.name;
+  }, [brand, isDe]);
 
   const toggleLanguage = () => {
     if (isDe) {
@@ -139,19 +164,34 @@ export default function BrandedPage() {
     );
   }
 
+  const tabTitle = brand.demo ? `${isDe ? 'Demo' : 'Démo'} · ${brand.name}` : brand.name;
+
   return (
     <div className="branded" style={{ '--brand': brand.color } as CSSProperties}>
       <Helmet>
         <meta name="robots" content="noindex,nofollow" />
-        <title>{brand.demo ? `Démo · ${brand.name}` : brand.name}</title>
+        <title>{tabTitle}</title>
       </Helmet>
 
       {brand.demo && (
         <div className="branded-demo-bar">
-          <span className="branded-demo-text">{c.demoBar}</span>
-          <Link className="toolbar-btn branded-offer-btn" to={`${base}/courtiers`}>
+          <Link
+            className="toolbar-btn branded-offer-btn branded-offer-btn--left"
+            to={`${base}/courtiers`}
+          >
             {c.demoBarCta}
           </Link>
+
+          <span className="branded-demo-text">{c.demoBar}</span>
+
+          <a
+            className="toolbar-btn branded-offer-btn branded-offer-btn--right"
+            href={CAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {c.demoBook}
+          </a>
         </div>
       )}
 
@@ -183,7 +223,9 @@ export default function BrandedPage() {
       <main className="branded-main">
         {/* hideWarning : le comparateur n'affiche plus son avertissement,
             on le replace plus bas, après les blocs du cabinet. */}
-        <Assurance hideWarning />
+        <div className="branded-calc">
+          <Assurance hideWarning />
+        </div>
 
         <section className="branded-block">
           <h2 className="branded-h2">{c.aboutTitle}</h2>
@@ -219,19 +261,6 @@ export default function BrandedPage() {
 
           <p className="branded-coords">{c.coords}</p>
         </section>
-
-        {brand.demo && (
-          <p className="branded-back">
-            <a
-              className="branded-demo-link"
-              href={CAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {c.demoBook}
-            </a>
-          </p>
-        )}
 
         <div className="branded-warning">
           <div className="avertissement-legal">

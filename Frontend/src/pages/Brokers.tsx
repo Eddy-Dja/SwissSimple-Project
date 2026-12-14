@@ -12,7 +12,7 @@ const COPY = {
     eyebrow: 'Pour les courtiers',
     title: 'Le comparateur de primes LAMal, sous votre nom',
     sub: "Primes 2027, données OFSP, exact au centime sur l'assurance de base. Tous les modèles, toutes les franchises. Livré en moins de quatre semaines.",
-    cta: 'Prendre 20 minutes',
+    cta: 'Réserver une démonstration',
     ctaAlt: 'Voir un exemple en vrai',
     note: 'Sans engagement, visio de 20 minutes.',
     proofs: [
@@ -56,7 +56,7 @@ const COPY = {
     demoTitle: 'Voir le comparateur en conditions réelles',
     demoText:
       'Un exemple de marque blanche avec une marque fictive, pour juger du rendu avant de décider.',
-    demoCta: 'Ouvrir la démo',
+    demoCta: 'Voir un exemple en vrai',
     whyTitle: 'Ce que ça change pour vous',
     why: [
       "Sur l'assurance de base, la commission est interdite. Ce travail ne vous rapporte rien directement, et il occupe vos collaborateurs chaque automne.",
@@ -111,7 +111,7 @@ const COPY = {
     eyebrow: 'Für Versicherungsbroker',
     title: 'Der LAMal-Prämienvergleich, unter Ihrem Namen',
     sub: 'Prämien 2027, BAG-Daten, auf den Rappen genau für die Grundversicherung. Alle Modelle, alle Franchisen. In weniger als vier Wochen geliefert.',
-    cta: '20 Minuten vereinbaren',
+    cta: 'Eine Demo buchen',
     ctaAlt: 'Ein Beispiel ansehen',
     note: 'Unverbindlich, 20 Minuten per Video.',
     proofs: [
@@ -126,7 +126,7 @@ const COPY = {
       setupLabel: 'Einrichtung',
       setupPrice: '2 000 CHF',
       firstPayment:
-        'Bei Vertragsabschluss: 2 000 CHF Einrichtung plus die Lizenz anteilig für die verbleibenden Monate bis zum 31. August.',
+    'Bei Vertragsabschluss: 2 000 CHF Einrichtung plus die Lizenz anteilig für die verbleibenden Monate bis zum 31. August.',
       setupPoints: [
         'Ihr Logo, Ihre Farbe, Ihr Kanton',
         'Link, iframe oder Subdomain unter Ihrem Namen',
@@ -155,7 +155,7 @@ const COPY = {
     demoTitle: 'Den Vergleich in echter Umgebung sehen',
     demoText:
       'Ein Whitelabel-Beispiel mit einer fiktiven Marke, damit Sie das Ergebnis vor der Entscheidung beurteilen können.',
-    demoCta: 'Demo öffnen',
+    demoCta: 'Ein Beispiel ansehen',
     whyTitle: 'Was sich für Sie ändert',
     why: [
       'Auf der Grundversicherung ist die Provision verboten. Diese Arbeit bringt Ihnen direkt nichts, und sie bindet Ihre Mitarbeitenden jeden Herbst.',
@@ -228,9 +228,6 @@ export default function Brokers() {
           <h1 className="brk-title">{c.title}</h1>
           <p className="brk-sub">{c.sub}</p>
           <div className="brk-actions">
-            <a className="brk-btn" href={CAL_URL} target="_blank" rel="noopener noreferrer">
-              {c.cta}
-            </a>
             <a
               className="brk-btn brk-btn-ghost"
               href={`${base}/c/demo`}
@@ -239,8 +236,13 @@ export default function Brokers() {
             >
               {c.ctaAlt}
             </a>
+            <div className="brk-action-stack">
+              <a className="brk-btn" href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                {c.cta}
+              </a>
+              <p className="brk-note">{c.note}</p>
+            </div>
           </div>
-          <p className="brk-note">{c.note}</p>
         </header>
 
         <section className="brk-proofs">

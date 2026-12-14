@@ -569,7 +569,10 @@ export default function Assurance({ initialMode = 'simple', onPrevStep, onNextSt
     const fullMessage = `${shareText}\n${t('share.test_here')} :\n${shareUrl}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'SwissSimple - Assurance', text: shareText, url: shareUrl });
+        // Le titre suit la page : marque du cabinet sur une page en marque
+        // blanche, titre SEO du comparateur sur le site public.
+        await navigator.share({ title: document.title, text: shareText, url: shareUrl });
+        
       } catch { console.log('Partage annulé'); }
     } else {
       window.open(`https://wa.me/?text=${encodeURIComponent(fullMessage)}`, '_blank');

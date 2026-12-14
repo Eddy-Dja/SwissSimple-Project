@@ -16,9 +16,11 @@ body.dark-mode .branded,
 /* ---------- Bandeau démo ---------- */
 
 .branded-demo-bar {
-  position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
+  align-content: center;
+  gap: 0 12px;
   height: 64px;
   padding: 0 14px;
   background: #0b0f19;
@@ -27,12 +29,18 @@ body.dark-mode .branded,
   letter-spacing: 0.02em;
 }
 
+body.dark .branded-demo-bar,
+body.dark-mode .branded-demo-bar,
+.dark .branded-demo-bar,
+.dark-mode .branded-demo-bar {
+  background: #1a2333;
+  color: #e2e8f0;
+}
+
 .branded-demo-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
+  justify-self: center;
+  min-width: 0;
+  line-height: 1.4;
   text-align: center;
 }
 
@@ -52,36 +60,35 @@ body.dark-mode .branded,
   color: #ffffff;
 }
 
-.branded-demo-bar .toolbar-btn.branded-offer-btn:hover {
-  background: #2563eb;
-  color: #ffffff;
-}
+.branded-offer-btn--left { justify-self: start; }
+.branded-offer-btn--right { justify-self: end; }
 
-.branded-demo-link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.branded-demo-link:hover {
-  opacity: 0.85;
-}
-
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   .branded-demo-bar {
-    flex-direction: column;
-    justify-content: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: center;
     height: auto;
     gap: 8px;
     padding: 12px 14px;
+    text-align: center;
   }
 
   .branded-demo-text {
-    position: static;
-    transform: none;
+    order: -1;
     white-space: normal;
   }
+
+  .branded-demo-bar .toolbar-btn.branded-offer-btn {
+    white-space: normal;
+  }
+
+  .branded-offer-btn--left,
+  .branded-offer-btn--right {
+    justify-self: center;
+  }
 }
+
 /* ---------- En-tête de marque ---------- */
 
 .branded-header {
@@ -284,23 +291,7 @@ body.dark-mode .branded-field textarea,
   color: #94a3b8;
 }
 
-.branded-back {
-  padding: 28px 20px 0;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-.branded-back .branded-demo-link {
-  color: var(--brand);
-  font-weight: 600;
-}
-
-body.dark .branded-back .branded-demo-link,
-body.dark-mode .branded-back .branded-demo-link,
-.dark .branded-back .branded-demo-link,
-.dark-mode .branded-back .branded-demo-link {
-  color: color-mix(in srgb, var(--brand) 65%, #ffffff);
-}
+/* ---------- Avertissement ---------- */
 
 .branded-warning {
   padding: 0 20px;

@@ -64,11 +64,23 @@
 
   .loader-text { margin-top: 15px; font-size: 13px; color: #666; letter-spacing: 0.5px; }
 
+  /* Page de marque blanche : aucune identité SwissSimple pendant le chargement. */
+  html.branded-route .loader-logo,
+  html.branded-route .loader-text { display: none; }
+
   @keyframes pulse {
     0%, 100% { opacity: 0.7; transform: scale(0.95); }
     50% { opacity: 1; transform: scale(1.05); }
   }
 </style>
+
+<script>
+  // Exécuté avant le rendu du corps, donc avant que le logo du site
+  // n'apparaisse sur une page de marque blanche.
+  if (/^\/c\//.test(location.pathname) || /^\/de\/c\//.test(location.pathname)) {
+    document.documentElement.classList.add('branded-route');
+  }
+</script>
 </head>
 
 <body>

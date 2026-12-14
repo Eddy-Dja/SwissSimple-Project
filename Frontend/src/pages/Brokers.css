@@ -56,7 +56,19 @@ body.dark-mode .brk-eyebrow,
 /* ============================================================ */
 /* BOUTONS                                                       */
 /* ============================================================ */
-.brk-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.brk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.brk-action-stack {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
 
 .brk-btn {
   display: inline-block; padding: 13px 22px; border-radius: 10px;
@@ -105,8 +117,11 @@ body.dark-mode .brk-btn-ghost:hover,
   background: rgba(218, 41, 28, 0.18);
 }
 
-.brk-note { margin-top: 12px; font-size: .82rem; color: var(--brk-muted); }
-
+.brk-note {
+  margin-top: 0;
+  font-size: .82rem;
+  color: var(--brk-muted);
+}
 /* ============================================================ */
 /* PROOFS                                                        */
 /* ============================================================ */
